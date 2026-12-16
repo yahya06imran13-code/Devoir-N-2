@@ -2,257 +2,266 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Quiz – Schéma fonctionnel d’un micro-ordinateur</title>
-<meta name="claude:search" content="Devoir N°2 du Tronc Commun : quiz interactif noté sur 20, avec 20 questions courtes (13 QCM, 5 phrases à compléter, un classement d’ordinateurs par performance et un classement de périphériques par type) sur le schéma fonctionnel d’un micro-ordinateur (périphériques, RAM, ROM, microprocesseur, disque dur, carte mère). Correction immédiate après chaque réponse et score final. L’élève saisit son nom, puis reçoit un code de résultat à envoyer à son professeur ; le devoir ne se repasse pas sur le même appareil. Interface simple, adaptée aux élèves sur téléphone.">
+<title>Devoir N°2 – Tronc Commun</title>
+<meta name="description" content="Devoir N°2 du Tronc Commun : quiz interactif sur le schéma fonctionnel d’un micro-ordinateur. L’élève peut revenir sur ses réponses avant de valider, puis reçoit une note sur 20 et un code de résultat à envoyer à son professeur.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#5d667a;--accent:#2f5bea;--ok:#167a43;--okbg:#e3f6ec;--ko:#b3261e;--kobg:#fdeaea;--line:#d9deea;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1c212d;--text:#eef1f8;--muted:#9aa4ba;--accent:#7b9bff;--ok:#6fdc9f;--okbg:#14301f;--ko:#ff8f87;--kobg:#3a1b19;--line:#323a4e;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#12151d;--card:#1c212d;--text:#eef1f8;--muted:#9aa4ba;--accent:#7b9bff;--ok:#6fdc9f;--okbg:#14301f;--ko:#ff8f87;--kobg:#3a1b19;--line:#323a4e;color-scheme:dark}
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#5d667a;--accent:#2f5bea;--ok:#167a43;--line:#d9deea;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1c212d;--text:#eef1f8;--muted:#9aa4ba;--accent:#7b9bff;--ok:#6fdc9f;--line:#323a4e;color-scheme:dark}}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:1.2rem;margin:0 0 4px}
+.tag{display:inline-block;background:var(--accent);color:var(--bg);font-size:.8rem;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:10px}
 .sub{color:var(--muted);font-size:.9rem;margin-bottom:16px}
 .bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:6px}
 .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
-.count{color:var(--muted);font-size:.85rem;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.count{color:var(--muted);font-size:.85rem;margin-bottom:10px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.dot{width:32px;height:32px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:.82rem;cursor:pointer;padding:0}
+.dot.done{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.dot.cur{outline:2px solid var(--text);outline-offset:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
 .q{font-weight:600;margin:0 0 14px}
 .opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--text);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;font:inherit;cursor:pointer}
-.opt:hover:not(:disabled){border-color:var(--accent)}
-.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
-.opt.ko{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
-.opt:disabled{cursor:default}
-.opt.sel{border-color:var(--accent);background:var(--bg)}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--bg);font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:6px}
 .chip{flex:1 1 auto;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 10px;font:inherit;font-size:.9rem;cursor:pointer}
-.chip.sel{border-color:var(--accent);background:var(--bg)}
-.chip.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
-.chip.ko{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
-.chip:disabled{cursor:default}
+.chip.sel{border-color:var(--accent);background:var(--bg);font-weight:600}
 .inp{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}
-.inp.okc{border-color:var(--ok);background:var(--okbg)}
-.inp.koc{border-color:var(--ko);background:var(--kobg)}
-.tag{display:inline-block;background:var(--accent);color:var(--bg);font-size:.8rem;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:10px}
+.inp.sm{padding:8px;text-align:center}
 .spec{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .pc{flex:1 1 190px;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
 .pc svg{width:100%;height:auto;display:block}
 .tbl{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;align-items:center;margin:12px 0;font-size:.9rem}
 .tbl b{font-weight:600}
-.inp.sm{padding:8px;text-align:center}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ic{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
+.ic svg{width:100%;height:auto;display:block;margin-bottom:6px}
+.ic .n{font-size:.8rem;color:var(--muted);margin-bottom:4px}
+.btn{background:var(--accent);color:var(--bg);border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer;flex:1}
+.btn.sec{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.nav{display:flex;gap:10px;margin-top:16px}
 .exp{margin-top:6px;padding:12px;border-radius:10px;background:var(--bg);font-size:.95rem}
-.btn{margin-top:14px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer;width:100%}
-[hidden]{display:none!important}
 .score{font-size:3rem;font-weight:700;text-align:center;margin:8px 0}
 .msg{text-align:center;color:var(--muted);margin-bottom:6px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <div class="tag">Tronc Commun · Devoir N°2</div>
 <h1>Chapitre 2 : Schéma fonctionnel d’un micro-ordinateur</h1>
-<div class="sub" dir="rtl">اختار الجواب الصحيح، التصحيح كيبان مباشرة.</div>
+<div class="sub" dir="rtl">تقدر ترجع لأي سؤال وتبدل الجواب قبل ما تأكد الفرض.</div>
+
 <div class="card" id="start">
 <p class="q">Avant de commencer</p>
 <input id="nm" class="inp" placeholder="Nom et prénom" autocomplete="off">
 <input id="cl" class="inp" style="margin-top:10px" placeholder="Classe (ex. TC1)" autocomplete="off">
-<button class="btn" id="go" disabled>Commencer</button>
+<div class="nav"><button class="btn" id="go" disabled>Commencer</button></div>
 </div>
+
 <div id="quiz" hidden>
 <div class="bar"><i id="pb"></i></div>
 <div class="count" id="cnt"></div>
+<div class="dots" id="dots"></div>
 <div class="card">
 <p class="q" id="q"></p>
 <div id="opts"></div>
-<div class="exp" id="exp" hidden></div>
-<button class="btn" id="next" hidden>Suivant</button>
+<div class="nav"><button class="btn sec" id="prev">Précédent</button><button class="btn" id="next">Suivant</button></div>
 </div>
 </div>
+
+<div class="card" id="conf" hidden>
+<p class="q">Terminer le devoir ?</p>
+<div class="exp" id="confmsg"></div>
+<div class="nav"><button class="btn sec" id="back">Revenir aux questions</button><button class="btn" id="valid">Valider définitivement</button></div>
+</div>
+
 <div class="card" id="end" hidden>
 <div class="msg">Ton score</div>
 <div class="score" id="sc"></div>
 <div class="msg" id="fb"></div>
-<div class="exp" id="codebox">Envoie ce code à ton professeur : il lui sert à garder ta fiche de résultat.<textarea id="code" class="inp" readonly rows="4" style="margin-top:8px;font-size:.75rem"></textarea><button class="btn" id="cp">Copier le code</button></div>
-
+<div class="exp">Envoie ce code à ton professeur avant de fermer cette page : il lui sert à garder ta fiche de résultat.<textarea id="code" class="inp" readonly rows="4" style="margin-top:8px;font-size:.75rem"></textarea><div class="nav"><button class="btn" id="cp">Copier le code</button></div></div>
+<div class="nav"><button class="btn sec" id="newst">Nouvel élève</button></div>
 </div>
 </main>
 <script>
-var Q=[
-["Un ordinateur est une machine commandée par :",["Des périphériques","Des programmes","Des interfaces","Des câbles"],1,"Un ordinateur est une machine commandée par des programmes ; elle code, mémorise, traite et communique l’information."],
-["Lequel de ces éléments est un périphérique d’entrée ?",["Imprimante","Écran","Vidéo projecteur","Clavier"],3,"Périphériques d’entrée : souris, clavier, caméra… Les autres sont des périphériques de sortie."],
-["Lequel de ces éléments est un périphérique de sortie ?",["Imprimante","Souris","Caméra","Clavier"],0,"Périphériques de sortie : imprimante, écran, vidéo projecteur…"],
-["La clé USB est un périphérique de :",["Entrée uniquement","Sortie uniquement","Stockage (Entrée/Sortie)","Traitement"],2,"Clé USB, disque dur et carte mémoire sont des périphériques de stockage (Entrée/Sortie)."],
-["La carte son, la carte graphique et le port USB sont des exemples de :",["Interfaces d’entrée/sortie","Mémoires","Microprocesseurs","Unités de stockage"],0,"Les périphériques communiquent avec l’unité centrale par des interfaces d’entrée/sortie."],
-["Quelle est la fonction du microprocesseur (CPU) ?",["Stocker les informations de façon permanente","Traiter les informations","Afficher les images","Imprimer les documents"],1,"Le microprocesseur traite les informations. Ses caractéristiques : la marque et la fréquence (Hz)."],
-["La RAM est une mémoire :",["Morte et permanente","Externe","Vive et volatile","Qui sert au démarrage uniquement"],2,"La RAM est la mémoire vive, volatile : elle stocke temporairement les informations."],
-["La ROM sert à :",["Conserver les informations nécessaires au démarrage de l’ordinateur","Stocker temporairement les informations","Traiter les informations","Connecter les périphériques"],0,"La ROM est la mémoire morte : elle conserve les informations nécessaires au démarrage."],
-["Le disque dur est une unité de stockage :",["Intérieure (interne)","Extérieure (externe)"],0,"Unités de stockage : intérieur (disque dur) et extérieur (CD, clé USB…)."],
-["La clé USB est une unité de stockage :",["Intérieure (interne)","Extérieure (externe)"],1,"Unités de stockage : intérieur (disque dur) et extérieur (CD, clé USB…)."],
-["Un ordinateur de bureau est un :",["Mini-ordinateur","Micro-ordinateur","Ordinateur universel","Périphérique"],1,"Les ordinateurs de bureau sont des micro-ordinateurs."],
-["L’unité de commande et l’unité arithmétique et logique sont matérialisées par :",["La RAM","Le microprocesseur","La ROM","Le disque dur"],1,"L’unité de commande + l’unité arithmétique et logique = le microprocesseur."],
-["La mémoire centrale est matérialisée par :",["Le microprocesseur","Le disque dur","La RAM et la ROM","La clé USB"],2,"La mémoire centrale est matérialisée par la RAM et la ROM."],
-["Classe ces ordinateurs du plus performant (1) au moins performant (5).",["3 GHz · 4 Go de RAM · disque dur 40 Go","2,5 GHz · 2 Go de RAM · disque dur 100 Go","2 GHz · 8 Go de RAM · disque dur 250 Go","1 GHz · 2 Go de RAM · disque dur 250 Go","1 GHz · 1 Go de RAM · disque dur 160 Go"],null,"On compare d’abord la fréquence du microprocesseur, puis la RAM, puis le disque dur. Ordre correct : 3 GHz, 2,5 GHz, 2 GHz, puis 1 GHz avec 2 Go, puis 1 GHz avec 1 Go.","order"],
-["Pour chaque élément, choisis son type de périphérique.",["DVD-Rom","Microphone","Processeur","Moniteur"],null,"DVD-Rom : stockage. Microphone : entrée. Processeur : traitement. Moniteur (écran) : sortie.","match",[3,0,2,1]],
-["Le processeur est caractérisé par sa ……………….",null,null,"Le microprocesseur est caractérisé par sa marque et sa vitesse (fréquence en Hz).","fill",["vitesse","fréquence"]],
-["Le disque dur est caractérisé par sa ……………….",null,null,"Le disque dur est caractérisé par sa capacité (en Go).","fill",["capacité"]],
-["La RAM est caractérisée par sa ……………….",null,null,"La RAM est caractérisée par sa capacité (en Go).","fill",["capacité"]],
-["Les composants de l’ordinateur sont architecturés autour de la ………………. mère.",null,null,"Les composants sont architecturés autour de la carte mère.","fill",["carte"]],
-["La capacité de la RAM et du disque dur s’exprime en ……………….",null,null,"La capacité de la RAM et du disque dur s’exprime en Go (gigaoctets).","fill",["Go","gigaoctet","gigaoctets"]],
-["Exercice : compare deux ordinateurs.",null,null,"L’ordinateur B a le meilleur processeur (3 GHz) et la meilleure RAM (8 Go) ; A a seulement le plus grand disque dur (500 Go). On compare d’abord la vitesse du processeur, puis la RAM, puis le disque dur : B est le meilleur.","exo"]
-];
-var i=0,s=0,s0=0,PT=[],AN=[],NAME="",CLS="",$=function(x){return document.getElementById(x)};
-function show(){
-var d=Q[i];s0=s;
-var pt=d[4]==="exo"?"9 points":(d[4]==="order"||d[4]==="match")?"1 point":"0,5 point";
-$("cnt").textContent=(d[4]==="exo"?"Exercice":"Question")+" "+(i+1)+" / "+Q.length+" · "+pt;
-$("pb").style.width=(i/Q.length*100)+"%";
-$("q").textContent=d[0];
-$("exp").hidden=true;$("next").hidden=true;
-var o=$("opts");o.innerHTML="";
-if(d[4]==="order"){showOrder(d);return;}
-if(d[4]==="match"){showMatch(d);return;}
-if(d[4]==="fill"){showFill(d);return;}
-if(d[4]==="exo"){showExo(d);return;}
-d[1].forEach(function(t,k){
-var b=document.createElement("button");b.className="opt";b.textContent=t;
-b.onclick=function(){pick(k)};o.appendChild(b);
-});
-}
-function showOrder(d){
-var o=$("opts"),n=d[1].length,perm=[2,4,0,3,1],seq=[],btns=[];
-var info=document.createElement("div");info.className="sub";info.textContent="Touche les ordinateurs dans l’ordre : 1 = le plus performant. Touche à nouveau pour annuler.";
-o.appendChild(info);
-var vb=document.createElement("button");vb.className="btn";vb.textContent="Valider";vb.disabled=true;
-function draw(){btns.forEach(function(b,k){var p=seq.indexOf(perm[k]);b.textContent=(p>=0?(p+1)+". ":"")+d[1][perm[k]];b.classList.toggle("sel",p>=0);});vb.disabled=seq.length<n;}
-perm.forEach(function(idx){var b=document.createElement("button");b.className="opt";b.onclick=function(){var p=seq.indexOf(idx);if(p>=0)seq.splice(p,1);else seq.push(idx);draw();};btns.push(b);o.appendChild(b);});
-o.appendChild(vb);
-vb.onclick=function(){
-var ok=seq.every(function(v,k){return v===k;});
-btns.forEach(function(b){b.disabled=true;});
-vb.hidden=true;AN[i]=seq.slice();
-if(ok)s+=1;
-$("exp").textContent="Réponse enregistrée.";
-$("exp").hidden=false;$("next").textContent=i===Q.length-1?"Voir mon score":"Suivant";$("next").hidden=false;
-};
-draw();
-}
-function showMatch(d){
-var o=$("opts"),T=["Entrée","Sortie","Traitement","Stockage"],ans=[],rows=[];
-var info=document.createElement("div");info.className="sub";info.textContent="Une seule réponse par ligne, puis touche Valider.";
-o.appendChild(info);
-var vb=document.createElement("button");vb.className="btn";vb.textContent="Valider";vb.disabled=true;
-d[1].forEach(function(name,r){
-var lab=document.createElement("div");lab.className="q";lab.style.margin="10px 0 6px";lab.textContent=name;
-var row=document.createElement("div");row.className="row";var bs=[];
-T.forEach(function(t,c){var b=document.createElement("button");b.className="chip";b.textContent=t;
-b.onclick=function(){ans[r]=c;bs.forEach(function(x,k){x.classList.toggle("sel",k===c);});var n=0;for(var m=0;m<d[1].length;m++){if(ans[m]!==undefined)n++;}vb.disabled=n<d[1].length;};
-bs.push(b);row.appendChild(b);});
-rows.push(bs);o.appendChild(lab);o.appendChild(row);
-});
-o.appendChild(vb);
-vb.onclick=function(){
-var ok=true;
-rows.forEach(function(bs,r){bs.forEach(function(b,c){b.disabled=true;b.classList.remove("sel");if(c===ans[r])b.classList.add("sel");});if(ans[r]!==d[5][r])ok=false;});
-vb.hidden=true;AN[i]=ans.slice();
-if(ok)s+=1;
-$("exp").textContent="Réponse enregistrée.";
-$("exp").hidden=false;$("next").textContent=i===Q.length-1?"Voir mon score":"Suivant";$("next").hidden=false;
-};
-}
-function showFill(d){
-var o=$("opts");
-var inp=document.createElement("input");inp.type="text";inp.className="inp";inp.placeholder="Écris ta réponse";inp.autocomplete="off";inp.autocapitalize="none";inp.spellcheck=false;
-var vb=document.createElement("button");vb.className="btn";vb.textContent="Valider";vb.disabled=true;
-function nz(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.\s]+$/,"").trim();}
-inp.oninput=function(){vb.disabled=inp.value.trim()==="";};
-inp.onkeydown=function(e){if(e.key==="Enter"&&!vb.disabled)vb.click();};
-vb.onclick=function(){
-var v=nz(inp.value),ok=d[5].some(function(a){return nz(a)===v;});
-inp.disabled=true;vb.hidden=true;AN[i]=inp.value.trim();
-if(ok)s+=0.5;
-$("exp").textContent="Réponse enregistrée.";
-$("exp").hidden=false;$("next").textContent=i===Q.length-1?"Voir mon score":"Suivant";$("next").hidden=false;
-};
-o.appendChild(inp);o.appendChild(vb);
-}
+var DATA={"A": [["Exercice 1 : écris le nom de chaque élément.", null, null, "", "img", [["carte mémoire", "carte sd", "carte micro sd", "micro sd", "sd", "carte mémoire sd", "memory card"], ["carte mère", "carte principale", "motherboard"], ["processeur", "microprocesseur", "cpu"], ["disque dur", "hdd", "disque dur interne"], ["clé usb", "flash disk", "flash drive", "clef usb", "clé", "usb"], ["ram", "mémoire vive", "barrette ram", "barrette mémoire", "mémoire ram", "barrette de ram"]], ["sd", "board", "cpu", "hdd", "usb", "ram"]], ["Un ordinateur est une machine commandée par :", ["Des périphériques", "Des programmes", "Des interfaces", "Des câbles"], 1, ""], ["Lequel de ces éléments est un périphérique d’entrée ?", ["Imprimante", "Écran", "Vidéo projecteur", "Clavier"], 3, ""], ["Lequel de ces éléments est un périphérique de sortie ?", ["Imprimante", "Souris", "Caméra", "Clavier"], 0, ""], ["La clé USB est un périphérique de :", ["Entrée uniquement", "Sortie uniquement", "Stockage (Entrée/Sortie)", "Traitement"], 2, ""], ["La carte son, la carte graphique et le port USB sont des exemples de :", ["Interfaces d’entrée/sortie", "Mémoires", "Microprocesseurs", "Unités de stockage"], 0, ""], ["Quelle est la fonction du microprocesseur (CPU) ?", ["Stocker les informations de façon permanente", "Traiter les informations", "Afficher les images", "Imprimer les documents"], 1, ""], ["La RAM est une mémoire :", ["Morte et permanente", "Externe", "Vive et volatile", "Qui sert au démarrage uniquement"], 2, ""], ["La ROM sert à :", ["Conserver les informations nécessaires au démarrage de l’ordinateur", "Stocker temporairement les informations", "Traiter les informations", "Connecter les périphériques"], 0, ""], ["Le disque dur est une unité de stockage :", ["Intérieure (interne)", "Extérieure (externe)"], 0, ""], ["La clé USB est une unité de stockage :", ["Intérieure (interne)", "Extérieure (externe)"], 1, ""], ["Un ordinateur de bureau est un :", ["Mini-ordinateur", "Micro-ordinateur", "Ordinateur universel", "Périphérique"], 1, ""], ["L’unité de commande et l’unité arithmétique et logique sont matérialisées par :", ["La RAM", "Le microprocesseur", "La ROM", "Le disque dur"], 1, ""], ["La mémoire centrale est matérialisée par :", ["Le microprocesseur", "Le disque dur", "La RAM et la ROM", "La clé USB"], 2, ""], ["Classe ces ordinateurs du plus performant (1) au moins performant (5).", ["3 GHz · 4 Go de RAM · disque dur 40 Go", "2,5 GHz · 2 Go de RAM · disque dur 100 Go", "2 GHz · 8 Go de RAM · disque dur 250 Go", "1 GHz · 2 Go de RAM · disque dur 250 Go", "1 GHz · 1 Go de RAM · disque dur 160 Go"], null, "", "order"], ["Pour chaque élément, choisis son type de périphérique.", ["DVD-Rom", "Microphone", "Processeur", "Moniteur"], null, "", "match", [3, 0, 2, 1]], ["Le processeur est caractérisé par sa ……………….", null, null, "", "fill", ["vitesse", "fréquence"]], ["Le disque dur est caractérisé par sa ……………….", null, null, "", "fill", ["capacité"]], ["La RAM est caractérisée par sa ……………….", null, null, "", "fill", ["capacité"]], ["Les composants de l’ordinateur sont architecturés autour de la ………………. mère.", null, null, "", "fill", ["carte"]], ["La capacité de la RAM et du disque dur s’exprime en ……………….", null, null, "", "fill", ["Go", "gigaoctet", "gigaoctets"]], ["Exercice : compare deux ordinateurs.", null, null, "", "exo2"]], "B": [["Exercice 1 : écris le nom de chaque élément.", null, null, "", "img", [["souris"], ["ram", "mémoire vive", "barrette ram", "barrette mémoire", "mémoire ram", "barrette de ram"], ["processeur", "microprocesseur", "cpu"], ["carte mère", "carte principale", "motherboard"], ["clé usb", "flash disk", "flash drive", "clef usb", "clé", "usb"], ["carte mémoire", "carte sd", "carte micro sd", "micro sd", "sd", "carte mémoire sd", "memory card"]], ["mouse", "ram", "cpu", "board", "usb", "sd"]], ["Un périphérique est un composant qui assure la communication entre :", ["Deux programmes", "L’ordinateur et le monde extérieur", "La RAM et la ROM", "Deux souris"], 1, ""], ["Lequel de ces éléments est un périphérique d’entrée ?", ["Imprimante", "Souris", "Écran", "Vidéo projecteur"], 1, ""], ["Lequel de ces éléments est un périphérique de sortie ?", ["Clavier", "Caméra", "Souris", "Écran"], 3, ""], ["La carte graphique est :", ["Une mémoire", "Un microprocesseur", "Un périphérique de stockage", "Une interface d’entrée/sortie"], 3, ""], ["Le microprocesseur est caractérisé par :", ["Sa marque et sa fréquence", "Sa capacité en Go", "Sa volatilité", "Son nombre de ports USB"], 0, ""], ["La RAM sert à :", ["Conserver les informations de démarrage", "Stocker temporairement les informations", "Stocker les informations de façon permanente", "Traiter les informations"], 1, ""], ["La ROM est une mémoire :", ["Vive", "Volatile", "Morte", "Externe"], 2, ""], ["Le disque dur stocke les informations :", ["Temporairement", "De façon permanente", "Seulement au démarrage", "Seulement à l’extérieur de l’ordinateur"], 1, ""], ["Un CD est une unité de stockage :", ["Intérieure (interne)", "Extérieure (externe)"], 1, ""], ["Les composants électroniques de l’ordinateur sont architecturés autour de :", ["La RAM", "La carte mère", "Le disque dur", "La ROM"], 1, ""], ["L’unité de commande et l’UAL forment :", ["La mémoire centrale", "Le microprocesseur", "Le disque dur", "La carte mère"], 1, ""], ["Quel élément fait partie de la mémoire centrale ?", ["Le disque dur", "La clé USB", "La RAM", "Le microprocesseur"], 2, ""], ["Le disque dur est une unité de stockage :", ["Intérieure (interne)", "Extérieure (externe)"], 0, ""], ["Classe ces ordinateurs du plus performant (1) au moins performant (5).", ["3,2 GHz · 8 Go de RAM · disque dur 500 Go", "2,8 GHz · 4 Go de RAM · disque dur 250 Go", "2,4 GHz · 2 Go de RAM · disque dur 500 Go", "1,8 GHz · 4 Go de RAM · disque dur 160 Go", "1,8 GHz · 2 Go de RAM · disque dur 320 Go"], null, "", "order"], ["Pour chaque élément, choisis son type de périphérique.", ["Carte mémoire", "Caméra", "Vidéo projecteur", "Microprocesseur"], null, "", "match", [3, 0, 1, 2]], ["La RAM est une mémoire ………………. et volatile.", null, null, "", "fill", ["vive"]], ["La fréquence du microprocesseur s’exprime en ……………….", null, null, "", "fill", ["Hz", "hertz", "GHz", "MHz"]], ["Un ordinateur est une machine commandée par des ……………….", null, null, "", "fill", ["programmes", "programme"]], ["La ROM conserve les informations nécessaires au ………………. de l’ordinateur.", null, null, "", "fill", ["démarrage"]], ["La clé USB, le disque dur et la carte mémoire sont des périphériques de ……………….", null, null, "", "fill", ["stockage"]], ["Exercice : compare deux ordinateurs.", null, null, "", "exo2"]]};
+var MODE="A";
+var T=["Entrée","Sortie","Traitement","Stockage"];
+var PERM={A:[2,4,0,3,1],B:[1,3,4,0,2]};
+var SPEC={
+A:[["CPU : Intel","2,4 GHz","Mémoire vive : 4 Go","HDD : 500 Go"],["CPU : AMD","3 GHz","Mémoire vive : 8 Go","HDD : 320 Go"]],
+B:[["CPU : Intel","3,4 GHz","Mémoire vive : 8 Go","HDD : 250 Go"],["CPU : AMD","2,6 GHz","Mémoire vive : 4 Go","HDD : 500 Go"]]};
+var CMP={A:{mq:["intel","amd"],vals:[2.4,3,4,8,500,320],cmp:[1,1,0],best:1},B:{mq:["intel","amd"],vals:[3.4,2.6,8,4,250,500],cmp:[0,0,1],best:0}};
+var ROWS=["Marque du processeur","Vitesse (GHz)","Capacité de la RAM (Go)","Capacité du disque dur (Go)"];
+var CLB=["Meilleure vitesse","Meilleure RAM","Meilleur disque dur"];
+var VAR="A",Q=[],AN=[],PT=[],i=0,s=0,NAME="",CLS="";
+var $=function(x){return document.getElementById(x)};
+function ck(t){var h=7;for(var k=0;k<t.length;k++){h=(h*31+t.charCodeAt(k))%1000003;}return h.toString(36);}
+function nz(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.\s]+$/,"").trim();}
 function num(t){var m=String(t).match(/\d+(?:[.,]\d+)?/);return m?parseFloat(m[0].replace(",",".")):NaN;}
 function fmt(x){return String(Math.round(x*2)/2).replace(".",",");}
+function kind(d){return d[4]||"qcm";}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+
+function answered(n){
+var d=Q[n],a=AN[n],k=kind(d);
+if(k==="qcm")return typeof a==="number";
+if(k==="fill")return typeof a==="string"&&a.trim()!=="";
+if(k==="order")return Array.isArray(a)&&a.length===5;
+if(k==="match"){if(!Array.isArray(a))return false;for(var j=0;j<d[1].length;j++){if(a[j]===undefined||a[j]===null)return false;}return true;}
+if(k==="img")return Array.isArray(a)&&a.length===6&&a.every(function(x){return typeof x==="string"&&x.trim()!=="";});
+return !!a&&a.t.length===8&&a.t.every(function(x){return String(x).trim()!=="";})&&a.c.every(function(x){return x>=0;})&&a.k>=0;
+}
+function nAnswered(){var c=0;for(var n=0;n<Q.length;n++){if(answered(n))c++;}return c;}
+
+function nzi(t){return nz(String(t).replace(/[’']/g," ")).replace(/\s+/g," ").replace(/^(le|la|les|l|un|une) /,"").trim();}
+function svg(x){return '<svg viewBox="0 0 160 110" role="img" aria-label="Image">'+x+'</svg>';}
+function ico(k){
+var g="",i;
+if(k==="sd"){for(i=0;i<7;i++){g+='<rect x="'+(34+i*10)+'" y="13" width="6.5" height="15" fill="#e0b23c"/>';}
+return svg('<path d="M25 8h85l25 25v72H25z" fill="#1e3a8a" stroke="#0f1f4d" stroke-width="2"/>'+g+'<rect x="40" y="58" width="80" height="36" rx="3" fill="#dfe6f7"/><rect x="48" y="66" width="50" height="5" fill="#8fa3d6"/><rect x="48" y="77" width="32" height="5" fill="#8fa3d6"/><rect x="28" y="40" width="4" height="12" fill="#0f1f4d"/>');}
+if(k==="board"){return svg('<rect x="8" y="6" width="144" height="98" rx="4" fill="#1f7a4d" stroke="#0f4a2d" stroke-width="2"/><path d="M14 60h30v14h40M60 30v-12h30M96 60h20v18" stroke="#3fae78" stroke-width="2" fill="none"/><rect x="12" y="12" width="26" height="40" fill="#aeb5bf"/><rect x="52" y="20" width="36" height="36" fill="#c8ced6" stroke="#6b7480" stroke-width="2"/><rect x="60" y="28" width="20" height="20" fill="#8b95a3"/><rect x="104" y="14" width="7" height="58" fill="#161b24"/><rect x="116" y="14" width="7" height="58" fill="#161b24"/><rect x="128" y="14" width="7" height="58" fill="#161b24"/><rect x="20" y="86" width="84" height="8" fill="#161b24"/><rect x="112" y="86" width="30" height="8" fill="#161b24"/><circle cx="48" cy="72" r="5" fill="#d9dde3"/><circle cx="64" cy="72" r="5" fill="#d9dde3"/><circle cx="80" cy="72" r="5" fill="#d9dde3"/>');}
+if(k==="cpu"){for(i=0;i<8;i++){g+='<circle cx="'+(40+i*11)+'" cy="104" r="2" fill="#8a6a1c"/><circle cx="'+(40+i*11)+'" cy="6" r="2" fill="#8a6a1c"/>';}
+return svg('<rect x="28" y="8" width="104" height="94" rx="6" fill="#d4a437" stroke="#8a6a1c" stroke-width="2"/>'+g+'<rect x="40" y="20" width="80" height="70" rx="4" fill="#d3d8df" stroke="#7b8594" stroke-width="2"/><rect x="52" y="32" width="56" height="46" rx="3" fill="#aeb6c2"/><path d="M28 8h16l-16 16z" fill="#8a6a1c"/>');}
+if(k==="hdd"){return svg('<rect x="20" y="12" width="120" height="86" rx="6" fill="#aab2bd" stroke="#5d667a" stroke-width="2"/><circle cx="70" cy="55" r="32" fill="#d9dde3" stroke="#5d667a" stroke-width="2"/><circle cx="70" cy="55" r="9" fill="#8a93a0"/><path d="M128 24L80 52" stroke="#4a5262" stroke-width="5" stroke-linecap="round"/><circle cx="128" cy="24" r="5" fill="#4a5262"/><circle cx="28" cy="20" r="3" fill="#5d667a"/><circle cx="132" cy="90" r="3" fill="#5d667a"/><circle cx="28" cy="90" r="3" fill="#5d667a"/>');}
+if(k==="usb"){return svg('<rect x="22" y="38" width="80" height="34" rx="6" fill="#1f2a44" stroke="#0f1630" stroke-width="2"/><circle cx="38" cy="55" r="5" fill="#f1f3f9"/><rect x="48" y="48" width="42" height="14" rx="2" fill="#3b4a72"/><rect x="102" y="44" width="40" height="22" fill="#c4cad3" stroke="#7b8594" stroke-width="2"/><rect x="110" y="50" width="12" height="4" fill="#3a4150"/><rect x="126" y="50" width="12" height="4" fill="#3a4150"/>');}
+if(k==="ram"){for(i=0;i<20;i++){g+='<rect x="'+(14+i*6.8)+'" y="76" width="4.6" height="9" fill="#e0b23c"/>';}
+return svg('<rect x="8" y="34" width="144" height="42" rx="3" fill="#1f7a4d" stroke="#0f4a2d" stroke-width="2"/>'+g+'<rect x="20" y="42" width="22" height="26" fill="#161b24"/><rect x="48" y="42" width="22" height="26" fill="#161b24"/><rect x="90" y="42" width="22" height="26" fill="#161b24"/><rect x="118" y="42" width="22" height="26" fill="#161b24"/><rect x="76" y="76" width="5" height="10" fill="#f6f7fb"/>');}
+if(k==="mouse"){return svg('<rect x="48" y="8" width="64" height="94" rx="30" fill="#e5e8ee" stroke="#5d667a" stroke-width="2.5"/><path d="M48 46h64M80 8v38" stroke="#5d667a" stroke-width="2.5" fill="none"/><rect x="75" y="18" width="10" height="18" rx="5" fill="#5d667a"/>');}
+return svg("");
+}
 function pcSvg(n,sp){
 var t=["Ordinateur "+n].concat(sp),y=[30,55,77,99,121],x="";
 t.forEach(function(w,k){x+='<text x="20" y="'+y[k]+'" style="fill:var(--text)" font-size="'+(k?13:14)+'" font-weight="'+(k?400:700)+'">'+w+'</text>';});
 return '<svg viewBox="0 0 220 180" role="img" aria-label="Ordinateur '+n+'"><rect x="10" y="8" width="200" height="125" rx="8" stroke-width="4" style="fill:var(--bg);stroke:var(--muted)"/>'+x+'<rect x="95" y="133" width="30" height="14" style="fill:var(--muted)"/><rect x="70" y="147" width="80" height="6" rx="3" style="fill:var(--muted)"/><rect x="40" y="160" width="140" height="14" rx="3" style="fill:var(--line)"/></svg>';
 }
-function choice(o,text,opts,cb){
-var lab=document.createElement("div");lab.className="q";lab.style.margin="10px 0 6px";lab.textContent=text;
-var row=document.createElement("div");row.className="row";var bs=[],v=-1;
-opts.forEach(function(t,c){var b=document.createElement("button");b.className="chip";b.textContent=t;b.onclick=function(){v=c;bs.forEach(function(x,k){x.classList.toggle("sel",k===c);});cb();};bs.push(b);row.appendChild(b);});
-o.appendChild(lab);o.appendChild(row);
-return {bs:bs,get:function(){return v;}};
+
+function refresh(){
+$("pb").style.width=(nAnswered()/Q.length*100)+"%";
+var dots=$("dots");dots.innerHTML="";
+for(var n=0;n<Q.length;n++){(function(n){
+var b=el("button","dot"+(answered(n)?" done":"")+(n===i?" cur":""),String(n+1));
+b.onclick=function(){i=n;render();};dots.appendChild(b);})(n);}
 }
-function showExo(d){
-var o=$("opts"),ins=[],ch=[],con;
-var P=[{n:"A",sp:["CPU : Intel","2,4 GHz","Mémoire vive : 4 Go","HDD : 500 Go"],v:2.4,r:4,h:500},{n:"B",sp:["CPU : AMD","3 GHz","Mémoire vive : 8 Go","HDD : 320 Go"],v:3,r:8,h:320}];
-var rows=[["Vitesse (GHz)","v"],["Capacité de la RAM (Go)","r"],["Capacité du disque dur (Go)","h"]];
-var info=document.createElement("div");info.className="sub";info.textContent="Observe les deux ordinateurs, remplis le tableau (écris seulement le nombre), puis compare-les.";
-o.appendChild(info);
-var wrap=document.createElement("div");wrap.className="spec";
-P.forEach(function(p){var c=document.createElement("div");c.className="pc";c.innerHTML=pcSvg(p.n,p.sp);wrap.appendChild(c);});
+
+function chips(o,label,opts,cur,cb){
+o.appendChild(Object.assign(el("div","q",label),{style:"margin:10px 0 6px"}));
+var row=el("div","row");
+opts.forEach(function(t,c){var b=el("button","chip"+(cur===c?" sel":""),t);b.onclick=function(){cb(c);};row.appendChild(b);});
+o.appendChild(row);
+}
+
+function render(){
+var d=Q[i],k=kind(d),o=$("opts");o.innerHTML="";
+var pt=k==="exo2"?"6 points":k==="img"?"3 points":(k==="order"||k==="match")?"1 point":"0,5 point";
+$("cnt").textContent=(k==="exo2"||k==="img"?"Exercice":"Question")+" "+(i+1)+" / "+Q.length+" · "+pt;
+$("q").textContent=d[0];
+if(k==="qcm"){
+d[1].forEach(function(t,j){var b=el("button","opt"+(AN[i]===j?" sel":""),t);b.onclick=function(){AN[i]=j;render();};o.appendChild(b);});
+}else if(k==="fill"){
+var inp=el("input","inp");inp.type="text";inp.placeholder="Écris ta réponse";inp.autocomplete="off";inp.autocapitalize="none";inp.spellcheck=false;inp.value=AN[i]||"";
+inp.oninput=function(){AN[i]=inp.value;refresh();};o.appendChild(inp);
+}else if(k==="img"){
+var ar=AN[i]=AN[i]||["","","","","",""];
+o.appendChild(el("div","sub","Écris le nom de chaque élément (en français)."));
+var gr=el("div","imgs");
+d[6].forEach(function(key,x){var c=el("div","ic");c.innerHTML=ico(key);c.appendChild(el("div","n","Image "+(x+1)));var ip=el("input","inp sm");ip.type="text";ip.placeholder="Nom";ip.autocomplete="off";ip.autocapitalize="none";ip.spellcheck=false;ip.value=ar[x]||"";ip.oninput=function(){ar[x]=ip.value;refresh();};c.appendChild(ip);gr.appendChild(c);});
+o.appendChild(gr);
+}else if(k==="order"){
+var seq=AN[i]=AN[i]||[];
+o.appendChild(el("div","sub","Touche les ordinateurs dans l’ordre : 1 = le plus performant. Touche à nouveau pour annuler."));
+PERM[VAR].forEach(function(idx){
+var p=seq.indexOf(idx),b=el("button","opt"+(p>=0?" sel":""),(p>=0?(p+1)+". ":"")+d[1][idx]);
+b.onclick=function(){var q=seq.indexOf(idx);if(q>=0)seq.splice(q,1);else seq.push(idx);render();};o.appendChild(b);});
+}else if(k==="match"){
+var a=AN[i]=AN[i]||[];
+o.appendChild(el("div","sub","Une réponse par ligne."));
+d[1].forEach(function(name,r){chips(o,name,T,a[r],function(c){a[r]=c;render();});});
+}else{
+var st=AN[i]=AN[i]||{t:["","","","","","","",""],c:[-1,-1,-1],k:-1};
+o.appendChild(el("div","sub","Observe les deux ordinateurs, remplis le tableau (seulement le nombre, sauf pour la marque), puis compare-les."));
+var wrap=el("div","spec");
+SPEC[VAR].forEach(function(sp,x){var c=el("div","pc");c.innerHTML=pcSvg(x?"B":"A",sp);wrap.appendChild(c);});
 o.appendChild(wrap);
-var vb=document.createElement("button");vb.className="btn";vb.textContent="Valider";vb.disabled=true;
-function ready(){var ok=ins.every(function(x){return x.value.trim()!=="";})&&ch.every(function(x){return x.get()>=0;})&&con.get()>=0;vb.disabled=!ok;}
-var tb=document.createElement("div");tb.className="tbl";
-["Caractéristique","Ordinateur A","Ordinateur B"].forEach(function(h){var c=document.createElement("div");c.innerHTML="<b>"+h+"</b>";tb.appendChild(c);});
-rows.forEach(function(r){var c=document.createElement("div");c.textContent=r[0];tb.appendChild(c);[0,1].forEach(function(){var inp=document.createElement("input");inp.type="text";inp.inputMode="decimal";inp.className="inp sm";inp.autocomplete="off";inp.oninput=ready;ins.push(inp);tb.appendChild(inp);});});
+var tb=el("div","tbl");
+["Caractéristique","Ordinateur A","Ordinateur B"].forEach(function(h){var c=el("div");c.innerHTML="<b>"+h+"</b>";tb.appendChild(c);});
+ROWS.forEach(function(lab,r){
+tb.appendChild(el("div","",lab));
+[0,1].forEach(function(cc){var x=r*2+cc,ip=el("input","inp sm");ip.type="text";ip.inputMode="decimal";ip.autocomplete="off";ip.value=st.t[x];ip.oninput=function(){st.t[x]=ip.value;refresh();};tb.appendChild(ip);});
+});
 o.appendChild(tb);
-["Meilleure vitesse","Meilleure RAM","Meilleur disque dur"].forEach(function(t){ch.push(choice(o,t+" :",["A","B"],ready));});
-con=choice(o,"Quel est le meilleur ordinateur ?",["A","B"],ready);
-o.appendChild(vb);
-vb.onclick=function(){
-var pts=0,ans=[1,1,0];
-ins.forEach(function(inp,k){var ok=num(inp.value)===P[k%2][rows[Math.floor(k/2)][1]];inp.disabled=true;if(ok)pts+=1;});
-function mark(c,good,w){c.bs.forEach(function(b,k){b.disabled=true;b.classList.remove("sel");if(k===c.get())b.classList.add("sel");});if(c.get()===good)pts+=w;}
-ch.forEach(function(c,k){mark(c,ans[k],0.5);});
-mark(con,1,1.5);
-vb.hidden=true;s+=pts;AN[i]={t:ins.map(function(x){return x.value.trim();}),c:ch.map(function(x){return x.get();}),k:con.get()};
-$("exp").textContent="Réponse enregistrée.";
-$("exp").hidden=false;$("next").textContent="Voir mon score";$("next").hidden=false;
-};
+CLB.forEach(function(lab,j){chips(o,lab+" :",["A","B"],st.c[j],function(c){st.c[j]=c;render();});});
+chips(o,"Quel est le meilleur ordinateur ?",["A","B"],st.k,function(c){st.k=c;render();});
 }
-function pick(k){
-var d=Q[i],bs=$("opts").children;
-for(var j=0;j<bs.length;j++){bs[j].disabled=true;}
-AN[i]=k;if(k===d[2])s+=0.5;bs[k].classList.add("sel");
-$("exp").textContent="Réponse enregistrée.";
-$("exp").hidden=false;
-$("next").textContent=i===Q.length-1?"Voir mon score":"Suivant";
-$("next").hidden=false;
+$("prev").hidden=i===0;
+$("next").textContent=i===Q.length-1?"Terminer":"Suivant";
+refresh();
+window.scrollTo(0,0);
 }
-$("next").onclick=function(){
-PT[i]=s-s0;
-i++;
-if(i<Q.length){show();}else{
-$("quiz").hidden=true;$("end").hidden=false;
-$("sc").textContent=fmt(s)+" / 20";
-makeCode();setTimeout(save,0);
-$("fb").textContent=s>=18?"Excellent !":s>=15?"Très bien !":s>=10?"Pas mal, relis le cours et réessaie.":"Relis le cours puis réessaie.";
+
+function gradeAll(){
+var pts=[],tot=0;
+Q.forEach(function(d,n){
+var k=kind(d),a=AN[n],p=0;
+if(k==="qcm"){p=(typeof a==="number"&&a===d[2])?0.5:0;}
+else if(k==="fill"){var t=(typeof a==="string")?a:"";p=(t.trim()!==""&&d[5].some(function(x){return nz(x)===nz(t);}))?0.5:0;}
+else if(k==="order"){p=(Array.isArray(a)&&a.length===5&&a.every(function(v,j){return v===j;}))?1:0;}
+else if(k==="match"){p=(Array.isArray(a)&&d[1].every(function(x,j){return a[j]===d[5][j];}))?1:0;}
+else if(k==="img"){
+var ar2=Array.isArray(a)?a:[];
+for(var q=0;q<6;q++){var t2=ar2[q]||"";if(t2.trim()!==""&&d[5][q].some(function(x){return nzi(x)===nzi(t2);}))p+=0.5;}
+}else{
+var E=CMP[VAR],st=a||{t:[],c:[],k:-1};
+for(var j=0;j<2;j++){if(nz(st.t[j]===undefined?"":st.t[j])===E.mq[j])p+=0.5;}
+for(var j3=0;j3<6;j3++){if(num(st.t[j3+2]===undefined?"":st.t[j3+2])===E.vals[j3])p+=0.5;}
+for(var j2=0;j2<3;j2++){if(st.c[j2]===E.cmp[j2])p+=0.5;}
+if(st.k===E.best)p+=0.5;
 }
-};
-function ck(t){var h=7;for(var k=0;k<t.length;k++){h=(h*31+t.charCodeAt(k))%1000003;}return h.toString(36);}
+pts.push(p);tot+=p;
+});
+return {pts:pts,total:tot};
+}
+
 function makeCode(){
-var o={n:NAME,c:CLS,d:new Date().toISOString().slice(0,16),s:Math.round(s*2)/2,p:PT.map(function(x){return Math.round(x*2)/2;}),a:AN};
+var a=[];for(var n=0;n<Q.length;n++){a.push(AN[n]===undefined?null:AN[n]);}
+var o={n:NAME,c:CLS,d:new Date().toISOString().slice(0,16),s:Math.round(s*2)/2,p:PT.map(function(x){return Math.round(x*2)/2;}),a:a};
 var b=btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-$("code").value="DEVOIR2-"+b+"-"+ck(b+"tc2");
+$("code").value=(VAR==="B"?"DEVOIR3B-":"DEVOIR3-")+b+"-"+ck(b+(VAR==="B"?"tc3b":"tc3"));
 $("cp").textContent="Copier le code";
 }
-$("cp").onclick=function(){var t=$("code");t.select();t.setSelectionRange(0,99999);var ok=false;try{ok=document.execCommand("copy");}catch(e){}$("cp").textContent=ok?"Code copié ✓":"Copie le code sélectionné";};
+
 $("nm").oninput=function(){$("go").disabled=$("nm").value.trim().length<3;};
-$("go").onclick=function(){NAME=$("nm").value.trim();CLS=$("cl").value.trim();$("start").hidden=true;$("quiz").hidden=false;};
-function save(){try{localStorage.setItem("devoir2_done",JSON.stringify({sc:$("sc").textContent,fb:$("fb").textContent,code:$("code").value}));}catch(e){}}
-function restore(){try{var r=localStorage.getItem("devoir2_done");if(!r)return;var o=JSON.parse(r);$("start").hidden=true;$("quiz").hidden=true;$("end").hidden=false;$("sc").textContent=o.sc;$("fb").textContent="Tu as déjà passé ce devoir. "+o.fb;$("code").value=o.code;}catch(e){}}
-show();
-restore();
+$("go").onclick=function(){
+NAME=$("nm").value.trim();CLS=$("cl").value.trim();
+VAR=MODE==="auto"?(Math.random()<0.5?"A":"B"):MODE;
+Q=DATA[VAR];AN=[];PT=[];i=0;s=0;
+$("start").hidden=true;$("quiz").hidden=false;render();
+};
+$("prev").onclick=function(){if(i>0){i--;render();}};
+$("next").onclick=function(){
+if(i<Q.length-1){i++;render();return;}
+var miss=[];for(var n=0;n<Q.length;n++){if(!answered(n))miss.push(n+1);}
+$("confmsg").textContent=miss.length?("Tu as répondu à "+(Q.length-miss.length)+" question(s) sur "+Q.length+". Sans réponse : "+miss.join(", ")+"."):"Tu as répondu à toutes les questions.";
+$("quiz").hidden=true;$("conf").hidden=false;window.scrollTo(0,0);
+};
+$("back").onclick=function(){$("conf").hidden=true;$("quiz").hidden=false;render();};
+$("valid").onclick=function(){
+var g=gradeAll();s=g.total;PT=g.pts;
+$("conf").hidden=true;$("end").hidden=false;
+$("sc").textContent=fmt(s)+" / 20";
+$("fb").textContent=s>=18?"Excellent !":s>=15?"Très bien !":s>=10?"Pas mal !":"Courage, relis le cours.";
+makeCode();window.scrollTo(0,0);
+};
+$("cp").onclick=function(){var t=$("code");t.select();t.setSelectionRange(0,99999);var ok=false;try{ok=document.execCommand("copy");}catch(e){}$("cp").textContent=ok?"Code copié ✓":"Copie le code sélectionné";};
+$("newst").onclick=function(){
+AN=[];PT=[];i=0;s=0;NAME="";CLS="";$("nm").value="";$("cl").value="";$("go").disabled=true;$("code").value="";
+$("end").hidden=true;$("start").hidden=false;window.scrollTo(0,0);
+};
 </script>
 </body>
 </html>
