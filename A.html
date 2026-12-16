@@ -38,7 +38,7 @@ h1{font-size:1.2rem;margin:0 0 4px}
 .tbl b{font-weight:600}
 .imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ic{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
-.ic svg{width:100%;height:auto;display:block;margin-bottom:6px}
+.ic img{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:8px;display:block;margin-bottom:6px}
 .ic .n{font-size:.8rem;color:var(--muted);margin-bottom:4px}
 .btn{background:var(--accent);color:var(--bg);border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer;flex:1}
 .btn.sec{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
@@ -170,7 +170,7 @@ inp.oninput=function(){AN[i]=inp.value;refresh();};o.appendChild(inp);
 var ar=AN[i]=AN[i]||["","","","","",""];
 o.appendChild(el("div","sub","Écris le nom de chaque élément (en français)."));
 var gr=el("div","imgs");
-d[6].forEach(function(key,x){var c=el("div","ic");c.innerHTML=ico(key);c.appendChild(el("div","n","Image "+(x+1)));var ip=el("input","inp sm");ip.type="text";ip.placeholder="Nom";ip.autocomplete="off";ip.autocapitalize="none";ip.spellcheck=false;ip.value=ar[x]||"";ip.oninput=function(){ar[x]=ip.value;refresh();};c.appendChild(ip);gr.appendChild(c);});
+d[6].forEach(function(key,x){var c=el("div","ic");c.innerHTML='<img src="img-'+key+'.jpg" alt="Image '+(x+1)+'">';c.appendChild(el("div","n","Image "+(x+1)));var ip=el("input","inp sm");ip.type="text";ip.placeholder="Nom";ip.autocomplete="off";ip.autocapitalize="none";ip.spellcheck=false;ip.value=ar[x]||"";ip.oninput=function(){ar[x]=ip.value;refresh();};c.appendChild(ip);gr.appendChild(c);});
 o.appendChild(gr);
 }else if(k==="order"){
 var seq=AN[i]=AN[i]||[];
